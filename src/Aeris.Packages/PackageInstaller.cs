@@ -30,6 +30,9 @@ public static class PackageInstaller
         CancellationToken cancellationToken = default)
     {
         if (!Version.IsMatch(package.Version)) throw new ArgumentException("Invalid package version.");
+        if (!Regex.IsMatch(package.Folder, "^(ATMERA/(Bloom|ModuleFramework)|Aeris/[a-z][a-z0-9.-]{0,62})$") ||
+            !Regex.IsMatch(package.Repository, "^[A-Za-z0-9.-]+$"))
+            throw new ArgumentException("Invalid package destination or repository.");
         var root = Path.GetFullPath(projectRoot);
         Directory.CreateDirectory(root);
         var destination = Path.Combine(root, "Packages", package.Folder, package.Version);
