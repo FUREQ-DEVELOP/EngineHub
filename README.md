@@ -23,7 +23,7 @@ Engine-Team
 
 ## 開発状況
 
-開発準備中。実装は未開始です。
+`src/Aeris.Packages` にプロジェクト単位のパッケージ導入処理を実装中です。ATMERA の Bloom と Module Framework、および Aeris 用プラグインのリリース ZIP を GitHub CLI で取得し、ZIP・ファイル単位の SHA-256、マニフェスト、ライセンスを検証して `Packages/` 以下に導入します。ATMERA の基本描画機能は Aeris Editor の初期構成に含め、追加パッケージとして扱いません。Aeris 用プラグインのリリースと実行時ロードは今後のフェーズです。
 
 ## ライセンス
 
